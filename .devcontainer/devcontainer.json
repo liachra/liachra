@@ -1,0 +1,36 @@
+// For format details, see https://aka.ms/devcontainer.json.
+// For config options, see the Microsoft javascript-node template README:
+// https://github.com/devcontainers/templates/tree/main/src/javascript-node
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "Eleventy (11ty) — Node.js 26",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-trixie",
+
+  // Forward Eleventy's default dev server port (`eleventy --serve`)
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Eleventy Dev Server",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // Automatically install npm dependencies once package.json exists
+  "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
+
+  // Configure VS Code extensions and settings inside the container
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  // Run as the non-root 'node' user built into the Microsoft base image
+  "remoteUser": "node"
+}
