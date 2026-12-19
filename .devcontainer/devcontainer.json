@@ -15,8 +15,8 @@
     }
   },
 
-  // Automatically install npm dependencies once package.json exists
-  "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
+  // Automatically install npm dependencies when the container is created
+  "postCreateCommand": "npm install",
 
   // Configure VS Code extensions and settings inside the container
   "customizations": {
